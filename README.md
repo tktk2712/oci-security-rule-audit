@@ -7,7 +7,7 @@ OCIのSecurity List（SL）とNetwork Security Group（NSG）をCSVに抽出し�
 構成、OCI側の事前準備、設定方法、定期実行、制約事項は、以下のQiita記事をご覧ください。
 
 *掲載予定*
-[OCIのSecurity List/NSGを監査 - 差分検出と生成AIによるリスク評価](https://qiita.com/tktk2712)
+[OCIのSecurity List/NSGを監査 - ルール差分検出と生成AIによるリスク評価](https://qiita.com/tktk2712/items/54c636959bdacb3999c5)
 
 ## 主な機能
 
