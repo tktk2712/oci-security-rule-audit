@@ -34,9 +34,9 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 | `seclist2csv.py` | 指定リージョンのVCNを検出し、SL・NSGをCSVに抽出 |
 | `seclist2csv.conf.example` | seclist2csv.pyの構成ファイル |
 | `seclist_diff.py` | 最新と一つ前のCSVを比較し、差分CSVを保存・メール送信 |
-| `seclist_diff.conf.example` | seclist_diff.pyおよびseclist_genai.pyの構成ファイル |
 | `seclist_genai.py` | seclist_diff.pyから呼び出され、差分CSVを生成AIで評価 |
-| `requirements.txt` | Python依存パッケージ |
+| `seclist_diff.conf.example` | seclist_diff.pyおよびseclist_genai.pyの構成ファイル |
+| `requirements.txt` | 必要なPythonパッケージとバージョンを記載 |
 
 ## 使用方法
 
