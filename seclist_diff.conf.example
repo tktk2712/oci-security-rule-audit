@@ -1,1 +1,40 @@
 [files]
+csv_dir = ./output
+diff_dir = ./diff
+
+[mail]
+enabled = true
+
+# smtp
+smtp_host = smtp.email.<<リージョン>>.oci.oraclecloud.com
+smtp_port = 587
+tls_mode = starttls
+timeout_seconds = 60
+
+# mail from/to/subject
+from_address = <<Senderのメールアドレス>>
+to_addresses = <<宛先のメールアドレス>>
+subject_prefix = [OCI SL/NSG差分]
+
+# Email Delivery Auth
+username_env = OCI_SMTP_USERNAME
+username = <<承認済送信者のOCID>>
+password_env = OCI_SMTP_PASSWORD
+password_file = ./smtp_password.txt <<パスワードファイルでパスワードを指定する場合>>
+
+# mail size limit
+max_message_bytes = 2000000
+
+[genai]
+enabled = true
+
+compartment_id = <<COMPARTMENT_OCID>>
+oci_config_file = ~/.oci/config
+oci_profile = DEFAULT
+region = ap-osaka-1
+model_id = openai.gpt-oss-120b
+timeout_seconds = 180
+max_completion_tokens = 6000
+max_input_bytes = 100000
+input_jpy_per_million = 23.25
+output_jpy_per_million = 93.00
