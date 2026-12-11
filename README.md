@@ -32,10 +32,10 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 | ファイル | 役割 |
 | --- | --- |
 | `seclist2csv.py` | 指定リージョンのVCNを検出し、SL・NSGをCSVに抽出 |
-| `seclist2csv.conf.example` | 抽出用の設定例（Bash形式） |
+| `seclist2csv.conf.example` | seclist2csv.pyの構成ファイル |
 | `seclist_diff.py` | 最新と一つ前のCSVを比較し、差分CSVを保存・メール送信 |
-| `seclist_diff.conf.example` | 差分検出・AI評価・メール送信用の設定例（INI形式） |
-| `seclist_genai.py` | 差分のAI評価と推定料金の算出 |
+| `seclist_diff.conf.example` | seclist_diff.pyおよびseclist_genai.pyの構成ファイル |
+| `seclist_genai.py` | seclist_diff.pyから呼び出され、差分CSVを生成AIで評価 |
 | `requirements.txt` | Python依存パッケージ |
 
 ## 使用方法
