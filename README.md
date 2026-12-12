@@ -56,6 +56,17 @@ cp seclist_diff.conf.example seclist_diff.conf
 ```
 
 `<<` と `>>` を含む各プレースホルダー全体を、適切な値に置き換えてください。
+- seclist2csv.conf
+  - COMP_OCID:抽出対象のコンパートメント
+  - REGIONS:対象リージョン
+
+- seclist_diff.conf
+  - smtp_host:OCI Email Delivery用のSMTP設定
+  - from_address Senderのメールアドレス
+  - to_addresses 宛先のメールアドレス
+  - username : 承認済送信者のOCID
+  - password_file: パスワードファイルでパスワードを指定する場合のファイル指定
+  - compartment_id: 抽出対象のコンパートメント
 
 SMTPパスワードをファイルから読み込む場合は、パスワードファイル　smtp_password.txtに実際のパスワードだけを1行で作成保存します。説明コメントや引用符は含めません。
 
