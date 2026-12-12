@@ -61,7 +61,7 @@ cp seclist_diff.conf.example seclist_diff.conf
   - REGIONS: 対象リージョン
 
 - seclist_diff.conf
-  - smtp_host:OCI Email Delivery用のSMTP設定
+  - smtp_host: OCI Email Delivery用のSMTP設定
   - from_address: Senderのメールアドレス
   - to_addresses: 宛先のメールアドレス
   - username: 承認済送信者のOCID
