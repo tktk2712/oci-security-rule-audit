@@ -17,7 +17,7 @@ from datetime import datetime
 
 
 HEADER = [
-    "KIND", "NAME", "STATELESS", "DIRECTION", "SOURCE IP", "DEST IP",
+    "SECTYPE", "NAME", "STATELESS", "DIRECTION", "SOURCE IP", "DEST IP",
     "PROTOCOL", "TCP SRC MIN", "TCP SRC MAX", "TCP DST MIN", "TCP DST MAX",
     "UDP SRC MIN", "UDP SRC MAX", "UDP DST MIN", "UDP DST MAX",
     "ICMP TYPE", "ICMP CODE", "OCID", "REGION", "VCN NAME", "VCN OCID",
@@ -178,7 +178,7 @@ def protocol_ports(rule, protocol, option):
     return ports(options.get("source-port-range")) + ports(options.get("destination-port-range"))
 
 
-def rule_row(rule, kind, name, local_ip, resource_id, direction, region, vcn):
+def rule_row(rule, sectype, name, local_ip, resource_id, direction, region, vcn):
     endpoints = ([local_ip, rule.get("destination")] if direction == "EGRESS"
                  else [rule.get("source"), local_ip])
     icmp = [None, None]
@@ -187,23 +187,23 @@ def rule_row(rule, kind, name, local_ip, resource_id, direction, region, vcn):
         option = rule.get("icmp-options")
         icmp = (["ALL", "ALL"] if option is None
                 else [option.get("type"), option.get("code")])
-    return ([kind, name, rule.get("is-stateless"), direction] + endpoints
+    return ([sectype, name, rule.get("is-stateless"), direction] + endpoints
             + [rule.get("protocol")]
             + protocol_ports(rule, "6", "tcp-options")
             + protocol_ports(rule, "17", "udp-options")
             + icmp + [resource_id, region, text_value(vcn.get("display-name")), vcn["id"]])
 
 
-def emit_rules(stream, data, kind, name, local_ip, resource_id, region, vcn):
+def emit_rules(stream, data, sectype, name, local_ip, resource_id, region, vcn):
     for direction in ("EGRESS", "INGRESS"):
-        if kind == "SL":
+        if sectype == "SL":
             rules = data.get(direction.lower() + "-security-rules")
             if not isinstance(rules, list):
                 raise ExtractError("SLのルール配列が不正です: {}".format(resource_id))
         else:
             rules = [rule for rule in data if rule.get("direction") == direction]
         for rule in rules:
-            row = rule_row(rule, kind, name, local_ip, resource_id, direction, region, vcn)
+            row = rule_row(rule, sectype, name, local_ip, resource_id, direction, region, vcn)
             stream.write(",".join(csv_cell(value) for value in row) + "\n")
 
 
