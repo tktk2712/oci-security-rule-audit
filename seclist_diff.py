@@ -27,7 +27,7 @@ from seclist_genai import analyze_diff, render_analysis
 
 FILE_PATTERN = re.compile(r"^seclist_(\d{8})_(\d{6})_(\d+)\.csv$")
 REQUIRED_COLUMNS = {
-    "KIND", "NAME", "STATELESS", "DIRECTION", "SOURCE IP", "DEST IP",
+    "SECTYPE", "NAME", "STATELESS", "DIRECTION", "SOURCE IP", "DEST IP",
     "PROTOCOL", "OCID", "REGION", "VCN NAME", "VCN OCID",
 }
 
@@ -125,10 +125,10 @@ def diff_bytes(header, added, removed):
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\r\n")
     writer.writerow(["CHANGE_TYPE"] + header)
-    for kind, counter in (("ADDED", added), ("REMOVED", removed)):
+    for sectype, counter in (("ADDED", added), ("REMOVED", removed)):
         for row, count in sorted(counter.items()):
             for _ in range(count):
-                writer.writerow([kind] + list(row))
+                writer.writerow([sectype] + list(row))
     # Excelで日本語名を開けるようBOMを付ける。セル値は変更しない
     return stream.getvalue().encode("utf-8-sig")
 
