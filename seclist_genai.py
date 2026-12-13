@@ -54,7 +54,7 @@ SL/NSGの差分CSVを評価し、日本語のプレーンテキストで簡潔�
 
 高リスク：
 高リスクが1件以上ある場合、各指摘を次の3行で記載する。省略しない。
-・REGION / VCN NAME / KIND / NAME
+・REGION / VCN NAME / SECTYPE / NAME
   変更・通信：ADDEDまたはREMOVED、方向、送信元→宛先、プロトコル、ポートまたはICMP条件
   理由・対応：判断根拠と推奨対応を各1文。
 
