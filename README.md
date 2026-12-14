@@ -4,9 +4,6 @@ OCIのSecurity List（SL）とNetwork Security Group（NSG）をCSVに抽出し�
 
 ## 解説記事
 
-構成、OCI側の事前準備、設定方法、定期実行、制約事項は、以下のQiita記事をご覧ください。
-
-*掲載予定*
 [OCIのSecurity List/NSGを監査 - ルール差分検出と生成AIによるリスク評価](https://qiita.com/tktk2712/items/54c636959bdacb3999c5)
 
 ## 主な機能
@@ -27,6 +24,30 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 
 以下の実行例では `python3` を使用します。SDKのインストールとプログラムの実行には、同じPython環境を使用してください。
 
+## OCIポリシー
+### 1. CSV抽出用
+OCI-Security-Audit: 認証ユーザーが所属するグループ
+NetworkCompartment: SL/NSGを抽出するコンパートメント
+
+Allow group OCI-Security-Audit to read vcns in compartment NetworkCompartment
+Allow group OCI-Security-Audit to read subnets in compartment NetworkCompartment
+Allow group OCI-Security-Audit to read security-lists in compartment NetworkCompartment
+Allow group OCI-Security-Audit to read vnics in compartment NetworkCompartment
+Allow group OCI-Security-Audit to read network-security-groups in compartment NetworkCompartment
+Allow group OCI-Security-Audit to {NETWORK_SECURITY_GROUP_LIST_SECURITY_RULES, NETWORK_SECURITY_GROUP_LIST_MEMBERS} in compartment NetworkCompartment
+
+### 2. 生成AI評価用
+OCI-Security-Audit: 認証ユーザーが所属するグループ
+GenAICompartment: GenAIを実行するコンパートメント
+
+Allow group OCI-Security-Audit to use generative-ai-chat in compartment GenAICompartment
+
+### 3. Email Delivery送信用
+OCI-Security-Audit: 認証ユーザーが所属するグループ
+GenAICompartment: Email Deliveryを実行するコンパートメント
+
+Allow group OCI-Security-Audit to use approved-senders in compartment MailCompartment
+
 ## ファイル構成
 
 | ファイル | 役割 |
@@ -39,8 +60,6 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 | `requirements.txt` | 必要なPythonパッケージとバージョンを記載 |
 
 ## 使用方法
-
-OCI認証・IAM権限、生成AI、Email Deliveryの準備はQiita記事を参照してください。以下はリポジトリのディレクトリ内で実行します。
 
 ### 1. パッケージのインストール
 
