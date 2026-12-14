@@ -29,25 +29,28 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 OCI-Security-Audit: 認証ユーザーが所属するグループ
 NetworkCompartment: SL/NSGを抽出するコンパートメント
 
+```bash
 Allow group OCI-Security-Audit to read vcns in compartment NetworkCompartment
 Allow group OCI-Security-Audit to read subnets in compartment NetworkCompartment
 Allow group OCI-Security-Audit to read security-lists in compartment NetworkCompartment
 Allow group OCI-Security-Audit to read vnics in compartment NetworkCompartment
 Allow group OCI-Security-Audit to read network-security-groups in compartment NetworkCompartment
 Allow group OCI-Security-Audit to {NETWORK_SECURITY_GROUP_LIST_SECURITY_RULES, NETWORK_SECURITY_GROUP_LIST_MEMBERS} in compartment NetworkCompartment
+```
 
 ### 2. 生成AI評価用
 OCI-Security-Audit: 認証ユーザーが所属するグループ
 GenAICompartment: GenAIを実行するコンパートメント
-
+```bash
 Allow group OCI-Security-Audit to use generative-ai-chat in compartment GenAICompartment
+```
 
 ### 3. Email Delivery送信用
 OCI-Security-Audit: 認証ユーザーが所属するグループ
 GenAICompartment: Email Deliveryを実行するコンパートメント
-
+```bash
 Allow group OCI-Security-Audit to use approved-senders in compartment MailCompartment
-
+```
 ## ファイル構成
 
 | ファイル | 役割 |
