@@ -48,7 +48,7 @@ Allow group OCI-Security-Audit to use generative-ai-chat in compartment GenAICom
 
 ### 3. Email Delivery送信用
 - OCI-Security-Audit: 認証ユーザーが所属するグループ
-- GenAICompartment: Email Deliveryを実行するコンパートメント
+- MailCompartment: Email Deliveryを実行するコンパートメント
 
 ```bash
 Allow group OCI-Security-Audit to use approved-senders in compartment MailCompartment
