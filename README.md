@@ -103,6 +103,7 @@ chmod 600 seclist2csv.conf seclist_diff.conf smtp_password.txt
 
 ### 3. CSV抽出
 
+抽出結果がCSVでoutputフォルダに出力されます
 ```bash
 python3 seclist2csv.py
 ```
