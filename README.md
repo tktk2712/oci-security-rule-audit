@@ -26,8 +26,8 @@ Pythonは3.12で動作確認しています。3.12を必須とするものでは
 
 ## OCIポリシー
 ### 1. CSV抽出用
-OCI-Security-Audit: 認証ユーザーが所属するグループ
-NetworkCompartment: SL/NSGを抽出するコンパートメント
+- OCI-Security-Audit: 認証ユーザーが所属するグループ
+- NetworkCompartment: SL/NSGを抽出するコンパートメント
 
 ```bash
 Allow group OCI-Security-Audit to read vcns in compartment NetworkCompartment
@@ -39,15 +39,17 @@ Allow group OCI-Security-Audit to {NETWORK_SECURITY_GROUP_LIST_SECURITY_RULES, N
 ```
 
 ### 2. 生成AI評価用
-OCI-Security-Audit: 認証ユーザーが所属するグループ
-GenAICompartment: GenAIを実行するコンパートメント
+- OCI-Security-Audit: 認証ユーザーが所属するグループ
+- GenAICompartment: GenAIを実行するコンパートメント
+
 ```bash
 Allow group OCI-Security-Audit to use generative-ai-chat in compartment GenAICompartment
 ```
 
 ### 3. Email Delivery送信用
-OCI-Security-Audit: 認証ユーザーが所属するグループ
-GenAICompartment: Email Deliveryを実行するコンパートメント
+- OCI-Security-Audit: 認証ユーザーが所属するグループ
+- GenAICompartment: Email Deliveryを実行するコンパートメント
+
 ```bash
 Allow group OCI-Security-Audit to use approved-senders in compartment MailCompartment
 ```
