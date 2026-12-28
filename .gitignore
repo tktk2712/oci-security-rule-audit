@@ -1,6 +1,32 @@
+# 実環境の設定ファイル
+/seclist2csv.conf
+/seclist_diff.conf
+
+# SMTPパスワード
+/smtp_password.txt
+
+# 抽出CSV・差分CSV・AI評価結果
+/output/
+/diff/
+
+# 実行ログ
+*.log
+
+# Pythonキャッシュ
+__pycache__/
+*.py[cod]
+
+# Python仮想環境
+/.venv/
+/venv/
+
+# 認証ファイルを配置した場合
+/.oci/
 .env
 *.pem
 *.key
-__pycache__/
-node_modules/
-.DS_Store
+
+# エディターの一時・バックアップファイル
+*~
+*.bak
+*.swp
